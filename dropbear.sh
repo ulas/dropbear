@@ -1,11 +1,7 @@
 #!/bin/bash
 # ==============================================================================
-<<<<<<< HEAD
-# DROPBEAR-KUR: Hepsi Bir Arada Dropbear SSH Kurulum ve Yonetim Betigi
-=======
 # DROPBEAR.SH: Hepsi Bir Arada Dropbear SSH Kurulum ve Yonetim Betigi
 # Repo: https://github.com/ulas/dropbear
->>>>>>> 767dc79 (Guncelleme - 2026-12-05 23:06)
 # Uyumluluk: Debian 11/12/13 & Ubuntu 20.04/22.04/24.04/26.04 LTS
 # ==============================================================================
 
@@ -21,35 +17,13 @@ MAIN_PORT="443"
 EXTRA_PORTS="109 110"
 ALLOW_ROOT="yes"
 USE_F2B="no"
-<<<<<<< HEAD
-=======
 BACKUP_DIR="/root/dropbear-yedek-$(date +%Y%m%d_%H%M%S)"
->>>>>>> 767dc79 (Guncelleme - 2026-12-05 23:06)
 
 if [ "$(id -u)" -ne 0 ]; then
   echo "[HATA] Lutfen root yetkisiyle calistirin: sudo bash $0"
   exit 1
 fi
 
-<<<<<<< HEAD
-durum_goster() {
-  echo ""
-  echo "=== DROPBEAR VE SSH DURUMU ==="
-  systemctl is-active --quiet dropbear && echo "Dropbear Servisi : AKTIF" || echo "Dropbear Servisi : PASIF"
-  (systemctl is-active --quiet ssh 2>/dev/null || systemctl is-active --quiet sshd 2>/dev/null) && echo "OpenSSH Servisi  : AKTIF" || echo "OpenSSH Servisi  : PASIF"
-  echo "--- Dinlenen Portlar ---"
-  ss -tlnp 2>/dev/null | grep -E 'dropbear|sshd' || echo "Dinlenen port bulunamadi."
-  echo "============================="
-  echo ""
-}
-
-kurulum_yap() {
-  echo "[1/5] Paketler kuruluyor..."
-  export DEBIAN_FRONTEND=noninteractive
-  apt-get update -qq
-  apt-get install -y -qq dropbear openssh-server ufw iproute2
-
-=======
 port_cakisma_kontrol() {
   for p in "$MAIN_PORT" $EXTRA_PORTS; do
     if ss -tlnp 2>/dev/null | grep -qE ":${p}\b" && ! ss -tlnp 2>/dev/null | grep -E ":${p}\b" | grep -q "dropbear"; then
@@ -77,7 +51,6 @@ durum_goster() {
 }
 
 dropbear_ayar_yaz() {
->>>>>>> 767dc79 (Guncelleme - 2026-12-05 23:06)
   EXTRA_ARGS=""
   for p in $EXTRA_PORTS; do
     if [ "$p" != "$MAIN_PORT" ]; then
@@ -89,14 +62,8 @@ dropbear_ayar_yaz() {
   fi
   EXTRA_ARGS=$(echo "$EXTRA_ARGS" | xargs)
 
-<<<<<<< HEAD
-  echo "[2/5] /etc/default/dropbear yapilandiriliyor..."
-  printf '%s\n' \
-    "# Modern Dropbear Yapilandirmasi" \
-=======
   printf '%s\n' \
     "# Modern Dropbear Yapilandirmasi - $(date '+%Y-%m-%d %H:%M')" \
->>>>>>> 767dc79 (Guncelleme - 2026-12-05 23:06)
     "DROPBEAR_PORT=$MAIN_PORT" \
     "DROPBEAR_EXTRA_ARGS=\"$EXTRA_ARGS\"" \
     "DROPBEAR_BANNER=\"/etc/issue.net\"" \
@@ -105,8 +72,6 @@ dropbear_ayar_yaz() {
     "DROPBEAR_ED25519KEY=\"/etc/dropbear/dropbear_ed25519_host_key\"" \
     "DROPBEAR_RECEIVE_WINDOW=262144" > /etc/default/dropbear
 
-<<<<<<< HEAD
-=======
   if command -v ufw >/dev/null 2>&1; then
     ufw allow "$MAIN_PORT/tcp" >/dev/null 2>&1 || true
     for p in $EXTRA_PORTS; do
@@ -132,7 +97,6 @@ kurulum_yap() {
   echo "[3/5] /etc/default/dropbear ve host anahtarlari yapilandiriliyor..."
   dropbear_ayar_yaz
 
->>>>>>> 767dc79 (Guncelleme - 2026-12-05 23:06)
   mkdir -p /etc/dropbear
   if [ ! -f /etc/dropbear/dropbear_ed25519_host_key ] && command -v dropbearkey >/dev/null 2>&1; then
     dropbearkey -t ed25519 -f /etc/dropbear/dropbear_ed25519_host_key >/dev/null
@@ -140,33 +104,14 @@ kurulum_yap() {
 
   [ ! -s /etc/issue.net ] && echo "Yetkisiz erisim yasaktir." > /etc/issue.net
 
-<<<<<<< HEAD
-  echo "[3/5] OpenSSH ayarlari guncelleniyor..."
-  mkdir -p /etc/ssh/sshd_config.d
-  if [ "$ALLOW_ROOT" = "yes" ]; then
-    printf '%s\n' "PermitRootLogin yes" "PasswordAuthentication yes" > /etc/ssh/sshd_config.d/01-dropbear-custom.conf
-=======
   echo "[4/5] OpenSSH ayarlari guncelleniyor..."
   mkdir -p /etc/ssh/sshd_config.d
   if [ "$ALLOW_ROOT" = "yes" ]; then
     printf '%s\n' "PermitRootLogin yes" "PasswordAuthentication yes" "KbdInteractiveAuthentication yes" > /etc/ssh/sshd_config.d/01-dropbear-custom.conf
->>>>>>> 767dc79 (Guncelleme - 2026-12-05 23:06)
   else
     printf '%s\n' "PermitRootLogin prohibit-password" "PasswordAuthentication yes" > /etc/ssh/sshd_config.d/01-dropbear-custom.conf
   fi
 
-<<<<<<< HEAD
-  echo "[4/5] Guvenlik duvari (UFW) portlari aciliyor..."
-  if command -v ufw >/dev/null 2>&1; then
-    ufw allow "$MAIN_PORT/tcp" >/dev/null 2>&1 || true
-    for p in $EXTRA_PORTS; do
-      ufw allow "$p/tcp" >/dev/null 2>&1 || true
-    done
-    systemctl is-active --quiet ufw && ufw reload >/dev/null 2>&1 || true
-  fi
-
-=======
->>>>>>> 767dc79 (Guncelleme - 2026-12-05 23:06)
   if [ "$USE_F2B" = "yes" ]; then
     echo "[EK] Fail2Ban kuruluyor..."
     apt-get install -y -qq fail2ban
@@ -179,12 +124,8 @@ kurulum_yap() {
       "filter = dropbear" \
       "backend = systemd" \
       "maxretry = 5" \
-<<<<<<< HEAD
-      "bantime = 3600" > /etc/fail2ban/jail.d/dropbear.local
-=======
       "bantime = 3600" \
       "findtime = 600" > /etc/fail2ban/jail.d/dropbear.local
->>>>>>> 767dc79 (Guncelleme - 2026-12-05 23:06)
     systemctl enable --now fail2ban >/dev/null 2>&1
     systemctl restart fail2ban >/dev/null 2>&1
   fi
@@ -199,8 +140,6 @@ kurulum_yap() {
   durum_goster
 }
 
-<<<<<<< HEAD
-=======
 port_guncelle() {
   if [ ! -f /etc/default/dropbear ]; then
     echo "[HATA] Dropbear henuz kurulu degil. Once kurulum yapin."
@@ -251,7 +190,6 @@ kullanici_yonetimi() {
   esac
 }
 
->>>>>>> 767dc79 (Guncelleme - 2026-12-05 23:06)
 kaldir() {
   echo "[UYARI] Dropbear kaldiriliyor..."
   systemctl stop dropbear 2>/dev/null || true
@@ -260,51 +198,6 @@ kaldir() {
   rm -f /etc/ssh/sshd_config.d/01-dropbear-custom.conf
   rm -f /etc/fail2ban/jail.d/dropbear.local
   systemctl restart ssh 2>/dev/null || systemctl restart sshd 2>/dev/null || true
-<<<<<<< HEAD
-  echo "[OK] Dropbear kaldirildi."
-}
-
-kullanici_ekle() {
-  read -rp "Yeni kullanici adi: " K_ADI
-  [ -z "$K_ADI" ] && echo "[HATA] Kullanici adi bos olamaz." && return
-  adduser "$K_ADI"
-  read -rp "Sudo yetkisi verilsin mi? (e/h): " K_SUDO
-  if [ "$K_SUDO" = "e" ] || [ "$K_SUDO" = "E" ]; then
-    usermod -aG sudo "$K_ADI"
-    echo "[OK] $K_ADI kullanicisi sudo yetkisiyle eklendi."
-  fi
-}
-
-# Parametre ile dogrudan calistirma
-case "${1:-}" in
-  --auto)
-    kurulum_yap
-    exit 0
-    ;;
-  --status)
-    durum_goster
-    exit 0
-    ;;
-  --uninstall)
-    kaldir
-    exit 0
-    ;;
-esac
-
-# Etkilesimli Menu
-while true; do
-  echo "=========================================="
-  echo "   DROPBEAR SSH YONETIM MENUSU"
-  echo "=========================================="
-  echo " 1) Hizli Kurulum (Portlar: 443, 109, 110)"
-  echo " 2) Ozel Port ve Guvenlik Ayariyla Kur"
-  echo " 3) Yeni SSH Kullanicisi Ekle"
-  echo " 4) Servis ve Port Durumunu Gor"
-  echo " 5) Servisleri Yeniden Baslat"
-  echo " 6) Dropbear'i Kaldir"
-  echo " 0) Cikis"
-  echo "=========================================="
-=======
   systemctl restart fail2ban 2>/dev/null || true
   echo "[OK] Dropbear kaldirildi."
 }
@@ -361,7 +254,6 @@ while true; do
   echo " 7) Dropbear'i Sistemden Kaldir"
   echo " 0) Cikis"
   echo "========================================================"
->>>>>>> 767dc79 (Guncelleme - 2026-12-05 23:06)
   read -rp "Seciminiz: " SECIM
 
   case "$SECIM" in
@@ -383,33 +275,19 @@ while true; do
       if [ "$IN_F2B" = "e" ]; then USE_F2B="yes"; else USE_F2B="no"; fi
       kurulum_yap
       ;;
-<<<<<<< HEAD
-    3) kullanici_ekle ;;
-    4) durum_goster ;;
-    5)
-=======
     3) port_guncelle ;;
     4) kullanici_yonetimi ;;
     5) durum_goster ;;
     6)
->>>>>>> 767dc79 (Guncelleme - 2026-12-05 23:06)
       systemctl restart dropbear
       systemctl restart ssh 2>/dev/null || systemctl restart sshd 2>/dev/null || true
       echo "[OK] Servisler yeniden baslatildi."
       ;;
-<<<<<<< HEAD
-    6)
-=======
     7)
->>>>>>> 767dc79 (Guncelleme - 2026-12-05 23:06)
       read -rp "Onaylamak icin EVET yazin: " ONAY
       [ "$ONAY" = "EVET" ] && kaldir
       ;;
     0) exit 0 ;;
     *) echo "[UYARI] Gecersiz secim." ;;
   esac
-<<<<<<< HEAD
 done
-=======
-done
->>>>>>> 767dc79 (Guncelleme - 2026-12-05 23:06)

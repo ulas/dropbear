@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-# Dropbear kurulum betiği
-=======
 # Dropbear SSH Kurulum ve Yönetim Betiği (`ulas/dropbear`)
->>>>>>> 767dc79 (Guncelleme - 2026-12-05 23:06)
 
 Debian (11 / 12 / 13) ve Ubuntu (20.04 / 22.04 / 24.04 / 26.04 LTS) sistemler için tek dosyalık modern **Dropbear SSH** kurulum ve yönetim betiği.
 
@@ -16,11 +12,7 @@ Debian (11 / 12 / 13) ve Ubuntu (20.04 / 22.04 / 24.04 / 26.04 LTS) sistemler i�
 ## Hızlı Kurulum (Portlar: 443, 109, 110)
 
 ```bash
-<<<<<<< HEAD
-apt-get update && apt-get install -y curl && curl -fsSL https://raw.githubusercontent.com/ulas/dropbear-kur/main/dropbear-kur.sh -o dropbear.sh && chmod +x dropbear.sh && ./dropbear.sh --auto
-=======
 apt-get update && apt-get install -y curl && curl -fsSL https://raw.githubusercontent.com/ulas/dropbear/main/dropbear.sh -o dropbear.sh && chmod +x dropbear.sh && ./dropbear.sh --auto
->>>>>>> 767dc79 (Guncelleme - 2026-12-05 23:06)
 ```
 
 *(Not: GitHub deponuzun varsayılan dalı `master` ise bağlantıdaki `/main/` kısmını `/master/` olarak kullanın.)*
@@ -28,12 +20,6 @@ apt-get update && apt-get install -y curl && curl -fsSL https://raw.githubuserco
 ## Yönetim Menüsü ve Komut Satırı Parametreleri
 
 ```bash
-<<<<<<< HEAD
-./dropbear.sh              # Etkileşimli yönetim menüsünü açar
-./dropbear.sh --auto       # Varsayılan portlarla (443, 109, 110) kurulum yapar
-./dropbear.sh --status     # Aktif servis ve port durumunu gösterir
-./dropbear.sh --uninstall  # Dropbear'ı sistemden kaldırır
-=======
 ./dropbear.sh                     # Etkileşimli yönetim menüsünü açar
 ./dropbear.sh --auto              # Varsayılan portlarla (443, 109, 110) kurulum yapar
 ./dropbear.sh --ports 443,8443    # Özel portlarla kurulum yapar
@@ -41,7 +27,6 @@ apt-get update && apt-get install -y curl && curl -fsSL https://raw.githubuserco
 ./dropbear.sh --fail2ban          # Fail2Ban korumasını da kurar
 ./dropbear.sh --status            # Aktif servis ve port durumunu gösterir
 ./dropbear.sh --uninstall         # Dropbear'ı sistemden kaldırır
->>>>>>> 767dc79 (Guncelleme - 2026-12-05 23:06)
 ```
 
 ## Yeni SSH Kullanıcısı Ekleme
